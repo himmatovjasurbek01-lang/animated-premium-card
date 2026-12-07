@@ -1,0 +1,124 @@
+.basic-buy2{
+
+    background-color: rgb(8, 8, 8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 60px;
+    position: relative;
+    border-radius: 10px;
+}
+
+.title2 p{
+    font-size: 35px;
+    font-weight: 700;
+    color: blue;
+    padding-bottom: 20px;
+}
+.count2{
+    background-color: blue;
+    padding-bottom: 40px;
+    padding-right: 50px;
+    padding-left: 50px;
+    padding-top: 10px;
+    border-bottom-right-radius: 100px;
+    border-bottom-left-radius: 100px;
+    font-size: 30px;
+    font-weight: 800;
+
+}
+.info2{
+    padding-top: 20px;
+    padding-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+}
+.info2 p{
+    font-size: 15px;
+    font-weight: 800;
+    color: blue;
+}
+.button2 button{
+    padding: 15px 50px;
+    font-size: 18px;
+    font-weight: 800;
+    background-color: black;
+    color: blue;
+    border: none;
+    border-radius: 1000px;
+    border: 3px solid blue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    transition: color 0.15s;
+}
+
+.button2 button::before{
+    content: '';
+    position: absolute;
+    background-color: blue;
+    height: 101%;
+    width: 101%;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    border-radius: 1000px;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+.button2 button:hover::before{
+    opacity: 1;
+}
+.button2 button:hover{
+    color: black;
+}
+
+@property --angle{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+
+.basic-buy2::after, .basic-buy2::before{
+    position: absolute;
+    content: '';
+    height: 100%;
+    width: 100%;
+    background-image: conic-gradient(from var(--angle),transparent 25%,blue);
+    z-index: -10;
+    padding: 3px;
+    animation: spin infinite linear 5s;
+    border-radius: 10px;
+}
+.basic-buy2::before{
+    filter: blur(1.5rem);
+}
+@keyframes spin{
+    from{
+        --angle: 0deg;
+    }
+    to{
+        --angle: 360deg;
+    }
+}
+
+.info2 img{
+    width: 25px;
+    fill: white;
+    background-color: blue;
+    border-radius: 50%;
+}
+.info-flex{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}

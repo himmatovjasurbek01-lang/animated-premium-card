@@ -1,0 +1,132 @@
+.basic-buy3{
+
+    background-color: rgb(8, 8, 8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    position: relative;
+    border-radius: 10px;
+}
+
+.title3 p{
+    font-size: 25px;
+    font-weight: 700;
+    color: red;
+    padding-bottom: 10px;
+}
+.count3{
+    background-color: red;
+    padding-bottom: 30px;
+    padding-right: 40px;
+    padding-left: 40px;
+    padding-top: 10px;
+    border-bottom-right-radius: 100px;
+    border-bottom-left-radius: 100px;
+    font-size: 20px;
+    font-weight: 800;
+
+}
+.info3{
+    padding-top: 10px;
+    padding-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+}
+.info3 p{
+    font-size: 12px;
+    font-weight: 800;
+    color: red;
+}
+#light{
+    color: rgb(254, 128, 128);
+}
+
+.button3 button{
+    padding: 10px 40px;
+    font-size: 18px;
+    font-weight: 800;
+    background-color: black;
+    color: red;
+    border: none;
+    border-radius: 1000px;
+    border: 3px solid red;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    transition: color 0.15s;
+}
+
+.button3 button::before{
+    content: '';
+    position: absolute;
+    background-color: red;
+    height: 101%;
+    width: 101%;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    border-radius: 1000px;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+.button3 button:hover::before{
+    opacity: 1;
+}
+.button3 button:hover{
+    color: black;
+}
+
+@property --angle{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+
+.basic-buy3::after, .basic-buy3::before{
+    position: absolute;
+    content: '';
+    height: 100%;
+    width: 100%;
+    background-image: conic-gradient(from var(--angle),transparent 25%,red);
+    z-index: -10;
+    padding: 3px;
+    animation: spin infinite linear 5s;
+    border-radius: 10px;
+}
+.basic-buy3::before{
+    filter: blur(1.5rem);
+}
+@keyframes spin{
+    from{
+        --angle: 0deg;
+    }
+    to{
+        --angle: 360deg;
+    }
+}
+
+.info3 img{
+    width: 20px;
+    fill: white;
+    background-color: red;
+    border-radius: 50%;
+}
+.info-flex{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+#wrong{
+    background-color: rgb(252, 157, 157);
+}
